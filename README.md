@@ -22,17 +22,17 @@ The repository is named **MC-X-Spotify**, but this project does not connect to S
 
 ## Build locally
 
-Install Java 25 and Gradle 9.4.1, then run from the repository root:
+Install Java 25 and Gradle 9.8.0, then run from the repository root:
 
 ```sh
 gradle clean build
 ```
 
-The mod JAR is created in `build/libs/`. This repository does not include the Gradle Wrapper scripts, so the installed Gradle version must be 9.4.1.
+The mod JAR is created in `build/libs/`. This repository does not include the Gradle Wrapper scripts, so the installed Gradle version must be 9.8.0.
 
 ## Build with GitHub Actions
 
-Push to `main`, open a pull request targeting `main`, or start **Build Minecraft X Spotify** from the Actions tab. The workflow installs Temurin Java 25 and Gradle 9.4.1, then runs `gradle clean build`.
+Push to `main`, open a pull request targeting `main`, or start **Build Minecraft X Spotify** from the Actions tab. The workflow installs Temurin Java 25 and Gradle 9.8.0, then runs `gradle clean build`.
 
 After a successful run, download the **Minecraft-X-Spotify-Java25** artifact from that run and place the JAR inside the artifact ZIP into the Fabric instance's `mods` folder. Install Fabric API and Mod Menu in that instance too.
 

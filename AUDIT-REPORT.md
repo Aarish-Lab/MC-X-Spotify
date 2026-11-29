@@ -8,7 +8,7 @@
 - Fabric API 0.155.3+26.1.2
 - Mod Menu 18.0.2+
 - Fabric Loom 1.19.4
-- Gradle 9.4.1
+- Gradle 9.8.0
 
 Minecraft 26.1+ is unobfuscated and requires Fabric Loom's `net.fabricmc.fabric-loom` plugin and ordinary Gradle dependency scopes. These settings are configured in `build.gradle` and `gradle.properties`.
 
