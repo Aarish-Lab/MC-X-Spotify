@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.darkvenice.mcjukebox.mixin",
+  "client": [
+    "SoundManagerAccessor",
+    "SoundEngineAccessor",
+    "WeighedSoundEventsAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
