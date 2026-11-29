@@ -1,48 +1,39 @@
-# Minecraft X Spotify — Fabric 26.1.2
+# MC Jukebox
 
-Client-side Fabric mod project. In Mod Menu the displayed mod name is **MC Jukebox**; its Configure button opens the music player. No in-game keybinds or HUD/overlay are registered.
+**MC Jukebox** is a client-side Fabric mod for Minecraft Java 26.1.2. Open its **Configure** screen from Mod Menu to browse and play individual vanilla music-disc and background-music sound files.
 
-## GitHub Actions build (Java 25)
+The repository is named **MC-X-Spotify**, but this project does not connect to Spotify or stream Spotify music. It plays the selected sound resources provided by Minecraft.
 
-1. Create a new GitHub repository.
-2. Extract this ZIP and upload **the contents of the `MC-Jukebox-Fabric-26.1.2` folder** to the repository root. The `.github/workflows/build.yml` file must end up at `.github/workflows/build.yml` in the repository (not inside an extra nested folder).
-3. Commit and push to `main` or `master`, or open **Actions → Build Minecraft X Spotify → Run workflow**.
-4. Wait for the workflow to finish. Open the successful run and scroll to **Artifacts**.
-5. Download `Minecraft-X-Spotify-Java25`. The JAR is inside that downloaded artifact ZIP.
-6. Put the JAR in the Minecraft instance's `mods` folder. Do not put the artifact ZIP itself in `mods`.
+## Features
 
-The workflow installs Temurin Java 25 and Gradle 9.4.1, runs `gradle clean build`, and uploads every JAR produced in `build/libs` as a downloadable Actions artifact. A failed build will be shown as a failed Actions run; do not install a JAR from a failed run.
+- Browse vanilla music-disc and background-music sound files.
+- Play, pause or resume, stop, and skip tracks.
+- Shuffle to another track after the current one finishes.
+- Keep playback running after closing the Configure screen.
+- No keybinds or HUD elements.
 
-## Target environment
+## Requirements
 
-- Minecraft 26.1.2
-- Fabric Loader 0.20.1+
-- Fabric API 0.155.3+26.1.2
-- Mod Menu 18.0.2+
-- Cloth Config 26.1.154+
+- Minecraft Java 26.1.2
 - Java 25
-- Fabric Loom 1.19.4
-- Gradle 9.4.1
+- Fabric Loader 0.20.1 or newer
+- Fabric API 0.155.3+26.1.2 or newer for Minecraft 26.1.2
+- Mod Menu 18.0.2 or newer
 
-## Intended features
+## Build locally
 
-- Mod Menu Configure-screen entry only; no keybinds and no HUD.
-- Browse individual vanilla music-disc and ambient music sound-file entries.
-- Play, pause/resume, stop, next, previous, and shuffle.
-- Shuffle chooses a different track when the current track ends, when alternatives exist.
-- Playback status and current-track title.
+Install Java 25 and Gradle 9.4.1, then run from the repository root:
 
-## Important validation note
-
-This ZIP includes the Java source and a GitHub Actions workflow that performs a real Java 25 Gradle/Loom build against the declared dependencies. The source has not been runtime-tested in a launched Minecraft 26.1.2 client in this environment. Treat a successful GitHub Actions build as compile/package validation, not proof of in-game behavior. If Actions fails, share the complete failing build log before installing anything.
-
-## Project layout
-
-```text
-.github/workflows/build.yml  # Java 25 GitHub Actions build
-build.gradle
-settings.gradle
-gradle.properties
-src/main/java/                # Fabric mod source
-src/main/resources/           # fabric.mod.json and mixin config
+```sh
+gradle clean build
 ```
+
+The mod JAR is created in `build/libs/`. This repository does not include the Gradle Wrapper scripts, so the installed Gradle version must be 9.4.1.
+
+## Build with GitHub Actions
+
+Push to `main`, open a pull request targeting `main`, or start **Build Minecraft X Spotify** from the Actions tab. The workflow installs Temurin Java 25 and Gradle 9.4.1, then runs `gradle clean build`.
+
+After a successful run, download the **Minecraft-X-Spotify-Java25** artifact from that run and place the JAR inside the artifact ZIP into the Fabric instance's `mods` folder. Install Fabric API and Mod Menu in that instance too.
+
+A successful build verifies compilation and packaging. It does not replace an in-game launch test.

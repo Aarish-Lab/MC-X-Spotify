@@ -3,7 +3,11 @@
   "id": "mcjukebox",
   "version": "${version}",
   "name": "MC Jukebox",
-  "description": "A client-side music player for vanilla music discs and individual background music tracks, with shuffle, opened from Mod Menu.",
+  "description": "A client-side player for individual vanilla music tracks, opened from Mod Menu.",
+  "authors": [
+    "MC Jukebox contributors"
+  ],
+  "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -20,7 +24,6 @@
     "fabricloader": ">=0.20.1",
     "minecraft": "26.1.2",
     "fabric-api": ">=0.155.3+26.1.2",
-    "modmenu": ">=18.0.2",
-    "cloth-config": ">=26.1.154"
+    "modmenu": ">=18.0.2"
   }
 }

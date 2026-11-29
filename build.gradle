@@ -19,25 +19,17 @@ repositories {
         name = 'TerraformersMC'
         url = 'https://maven.terraformersmc.com/'
     }
-    maven {
-        name = 'Shedaniel'
-        url = 'https://maven.shedaniel.me/'
-    }
     mavenCentral()
 }
 
 dependencies {
-    // Minecraft 26.1+ is unobfuscated: do not add a Yarn/official mappings line.
+    // Minecraft 26.1+ is unobfuscated. Do not add a mappings dependency.
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // Mod Menu Java API: required because the player is opened through its Configure button.
-    modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-
-    // Included as requested. The custom player is a native Screen, so it does not need
-    // Cloth Config's builder API for its actual layout.
-    modImplementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+    // Loom's non-remapped 26.1+ plugin uses ordinary Gradle dependency scopes.
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {

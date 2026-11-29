@@ -1,15 +1,9 @@
-# GitHub Actions quick instructions
+# GitHub Actions build
 
-**Upload the contents of this folder to the root of your GitHub repository.** Do not upload this outer folder as a nested directory.
+The workflow is already stored at `.github/workflows/build.yml` in this repository. No upload or new repository is needed.
 
-After the first push to `main` or `master`, GitHub automatically starts the workflow:
+It runs on pushes to `main`, pull requests targeting `main`, and manual runs started from the Actions tab. It installs Java 25 and Gradle 9.4.1, then builds the project.
 
-1. Open the repository's **Actions** tab.
-2. Select **Build Minecraft X Spotify**.
-3. Open the latest run and wait for the green check mark.
-4. Under **Artifacts**, download **Minecraft-X-Spotify-Java25**.
-5. Extract that artifact ZIP and place the `.jar` file from it into your Minecraft `mods` folder.
+For a successful run, download **Minecraft-X-Spotify-Java25** from the run's Artifacts section. Extract the JAR and put it in the Fabric instance's `mods` folder. Fabric API and Mod Menu must also be installed in the instance.
 
-To build manually, use **Actions → Build Minecraft X Spotify → Run workflow**.
-
-If the run fails, download or copy the full log and share the first Gradle `error:` / `What went wrong` section. Do not rename a failed build into a working JAR.
+If the build fails, open the run and inspect the Gradle build step for the first error.
