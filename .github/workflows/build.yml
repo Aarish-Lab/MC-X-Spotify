@@ -43,6 +43,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: Minecraft-X-Spotify-Java25
-          path: build/libs/*.jar
+          path: build/libs/Minecraft X Spotify.jar
           if-no-files-found: error
           retention-days: 14
