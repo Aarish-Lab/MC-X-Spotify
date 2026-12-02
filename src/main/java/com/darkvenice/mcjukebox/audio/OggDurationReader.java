@@ -1,28 +1,27 @@
 package com.darkvenice.mcjukebox.audio;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.resources.sounds.Sound;
 
-/**
- * Reads the Vorbis sample count from an Ogg container so the player can show
- * the real length of vanilla music files without relying on guessed durations.
- */
+/** Reads the exact Ogg/Vorbis duration from a sound resource's granule position. */
 public final class OggDurationReader {
-    private static final byte[] VORBIS_SIGNATURE = {
-            'v', 'o', 'r', 'b', 'i', 's'
-    };
+    private static final byte[] VORBIS_SIGNATURE = {'v', 'o', 'r', 'b', 'i', 's'};
 
     private OggDurationReader() {
     }
 
-    public static long readDurationMillis(Identifier resourceId) {
-        try (InputStream input = Minecraft.getInstance().getResourceManager().open(resourceId)) {
-            byte[] data = input.readAllBytes();
-            return parseDurationMillis(data);
+    public static long readDurationMillis(Sound sound) {
+        if (sound == null) {
+            return 0L;
+        }
+
+        // Sound.getPath() is the same resource identifier passed to Minecraft's
+        // SoundBufferLibrary when it decodes this audio file.
+        try (InputStream input = Minecraft.getInstance().getResourceManager().open(sound.getPath())) {
+            return parseDurationMillis(input.readAllBytes());
         } catch (IOException | RuntimeException exception) {
             return 0L;
         }
@@ -57,7 +56,7 @@ public final class OggDurationReader {
 
             int payloadOffset = segmentTable + segmentCount;
             int packetOffset = payloadOffset;
-            ByteArrayOutputStream packet = new ByteArrayOutputStream(64);
+            int packetLength = 0;
 
             for (int segment = 0; segment < segmentCount; segment++) {
                 int segmentLength = data[segmentTable + segment] & 0xFF;
@@ -65,20 +64,21 @@ public final class OggDurationReader {
                     return 0L;
                 }
 
-                packet.write(data, packetOffset, segmentLength);
-                packetOffset += segmentLength;
-
-                if (segmentLength < 255) {
-                    byte[] packetBytes = packet.toByteArray();
-                    if (isVorbisIdentificationPacket(packetBytes)) {
-                        sampleRate = readLittleEndianUnsignedInt(packetBytes, 12);
+                // The Vorbis identification header is the first packet and is
+                // short enough to fit in the first Ogg page for Minecraft assets.
+                if (sampleRate <= 0L && packetLength + segmentLength >= 16) {
+                    int packetStart = packetOffset - packetLength;
+                    int firstPacketLength = packetLength + segmentLength;
+                    if (isVorbisIdentificationPacket(data, packetStart, firstPacketLength)) {
+                        sampleRate = readLittleEndianUnsignedInt(data, packetStart + 12);
                     }
-                    packet.reset();
                 }
-            }
 
-            if (sampleRate > 0L && lastGranulePosition >= 0L) {
-                // Keep scanning so the final Ogg page supplies the final sample count.
+                packetOffset += segmentLength;
+                packetLength += segmentLength;
+                if (segmentLength < 255) {
+                    packetLength = 0;
+                }
             }
 
             offset = packetOffset;
@@ -87,16 +87,15 @@ public final class OggDurationReader {
         if (sampleRate <= 0L || lastGranulePosition <= 0L) {
             return 0L;
         }
-
         return (lastGranulePosition * 1000L) / sampleRate;
     }
 
-    private static boolean isVorbisIdentificationPacket(byte[] packet) {
-        if (packet.length < 16 || packet[0] != 1) {
+    private static boolean isVorbisIdentificationPacket(byte[] data, int offset, int length) {
+        if (length < 16 || offset < 0 || offset + length > data.length || data[offset] != 1) {
             return false;
         }
         for (int i = 0; i < VORBIS_SIGNATURE.length; i++) {
-            if (packet[i + 1] != VORBIS_SIGNATURE[i]) {
+            if (data[offset + 1 + i] != VORBIS_SIGNATURE[i]) {
                 return false;
             }
         }
