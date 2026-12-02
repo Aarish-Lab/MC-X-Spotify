@@ -1,15 +1,16 @@
-# MC Jukebox
+# Minecraft X Spotify
 
-**MC Jukebox** is a client-side Fabric mod for Minecraft Java 26.1.2. Open its **Configure** screen from Mod Menu to browse and play individual vanilla music-disc and background-music sound files.
+**Minecraft X Spotify** is a client-side Fabric music player for Minecraft Java 26.1.2. Open its **Configure** screen from Mod Menu to browse individual vanilla music-disc and background-music audio files.
 
-The repository is named **MC-X-Spotify**, but this project does not connect to Spotify or stream Spotify music. It plays the selected sound resources provided by Minecraft.
+This mod plays the sound resources included with Minecraft. It does not connect to Spotify or stream Spotify music.
 
 ## Features
 
-- Browse vanilla music-disc and background-music sound files.
-- Play, pause or resume, stop, and skip tracks.
-- Shuffle to another track after the current one finishes.
-- Keep playback running after closing the Configure screen.
+- Search the vanilla playlist by track name, resource path, or category.
+- Play, pause/resume, stop, previous, and next controls.
+- Shuffle to a different track after the current one finishes.
+- A player bar showing elapsed time, remaining time, and track progress when the Ogg duration can be read.
+- Playback continues after closing the Configure screen.
 - No keybinds or HUD elements.
 
 ## Requirements
@@ -36,4 +37,4 @@ Push to `main`, open a pull request targeting `main`, or start **Build Minecraft
 
 After a successful run, download the **Minecraft-X-Spotify-Java25** artifact from that run and place the JAR inside the artifact ZIP into the Fabric instance's `mods` folder. Install Fabric API and Mod Menu in that instance too.
 
-A successful build verifies compilation and packaging. It does not replace an in-game launch test.
+A successful Actions run confirms compilation and packaging. It does not substitute for testing audio playback inside Minecraft.
