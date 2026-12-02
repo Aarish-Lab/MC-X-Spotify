@@ -6,6 +6,9 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.darkvenice.mcjukebox.mixin.SoundEngineAccessor;
 import com.darkvenice.mcjukebox.mixin.SoundManagerAccessor;
 import com.darkvenice.mcjukebox.track.MusicTrack;
@@ -17,6 +20,7 @@ import net.minecraft.client.sounds.SoundManager;
 
 /** Owns Minecraft X Spotify playback and its pause-aware player timeline. */
 public final class PlaybackController {
+    private static final Logger LOGGER = LoggerFactory.getLogger("Minecraft X Spotify");
     private static MusicTrack currentTrack;
     private static SelectedTrackSoundInstance currentInstance;
     private static List<MusicTrack> trackPool = List.of();
@@ -83,7 +87,7 @@ public final class PlaybackController {
             playbackFailed = true;
             startupGraceTicks = 0;
             statusMessage = "Playback error — check latest.log";
-            throw exception;
+            LOGGER.error("Could not start track {}", track.displayName(), exception);
         }
     }
 
@@ -162,6 +166,7 @@ public final class PlaybackController {
 
         SoundManager manager = Minecraft.getInstance().getSoundManager();
         if (!manager.isActive(currentInstance)) {
+            playbackGeneration++;
             MusicTrack finishedTrack = currentTrack;
             long elapsed = getElapsedMillis();
             long expectedDuration = durationMillis;
