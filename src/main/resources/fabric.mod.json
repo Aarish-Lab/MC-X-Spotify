@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "mcjukebox",
   "version": "${version}",
-  "name": "MC Jukebox",
-  "description": "A client-side player for individual vanilla music tracks, opened from Mod Menu.",
+  "name": "Minecraft X Spotify",
+  "description": "A Minecraft music player with searchable vanilla tracks and a playback timeline.",
   "authors": [
     "MC Jukebox contributors"
   ],
